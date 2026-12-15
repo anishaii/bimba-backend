@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Sample Film One",
+    "titleNepali": "नमुना चलचित्र एक",
+    "year": 2020,
+    "genres": ["Drama", "Family"],
+    "language": "Nepali",
+    "director": "Sample Director A",
+    "cast": ["Actor One", "Actor Two", "Actor Three"],
+    "runtimeMinutes": 120,
+    "synopsis": "PLACEHOLDER: a family story used only to test the seed script and the API.",
+    "tags": ["village life", "family"],
+    "source": "manual"
+  },
+  {
+    "title": "Sample Film Two",
+    "year": 2022,
+    "genres": ["Comedy", "Romance"],
+    "language": "Nepali",
+    "director": "Sample Director B",
+    "cast": ["Actor Four", "Actor Five"],
+    "synopsis": "PLACEHOLDER: a light comedy used only to test the seed script and the API.",
+    "tags": ["city life", "friendship"]
+  },
+  {
+    "title": "Sample Film Three",
+    "year": 2019,
+    "genres": ["Action", "Thriller"],
+    "language": "Nepali",
+    "director": "Sample Director C",
+    "cast": ["Actor Six"],
+    "synopsis": "PLACEHOLDER: a thriller used only to test the seed script and the API.",
+    "tags": ["crime", "kathmandu"]
+  }
+]
