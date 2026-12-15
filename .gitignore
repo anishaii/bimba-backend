@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+coverage
+*.log
+
+.env.*
+!.env.example
+Thumbs.db
