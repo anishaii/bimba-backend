@@ -8,7 +8,9 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx src/scripts/seed.ts"
+    "seed": "tsx src/scripts/seed.ts",
+    "fetch:tmdb": "tsx src/scripts/fetch-tmdb.ts",
+    "shortlist": "tsx src/scripts/make-shortlist.ts"
   },
   "license": "ISC",
   "dependencies": {
