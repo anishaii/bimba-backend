@@ -24,6 +24,22 @@ export const RECOMMENDATION = {
   similarDefaultLimit: 10,
   similarMaxLimit: 30,
 
+  // "Recommended for you": how a user's actions become a taste profile. Each film the user touched
+  // adds its feature blocks to the profile, multiplied by a weight built from what they did.
+  profile: {
+    // A rating of 3 says nothing. Above it pulls the profile toward the film, below it pushes away
+    // (5 stars = +2, 4 = +1, 3 = 0, 2 = -1, 1 = -2).
+    neutralRating: 3,
+    likeWeight: 1.5,
+    watchlistWeight: 0.5,
+    // Each genre picked at onboarding counts like this. It fades by itself as real activity builds up.
+    preferredGenreWeight: 2,
+  },
+  // A "Because you liked X" reason is only shown when X is at least this similar to the film.
+  becauseMinScore: 0.25,
+  forMeDefaultLimit: 20,
+  forMeMaxLimit: 50,
+
   // The film index (vectors + IDF) is kept in memory and rebuilt at most this often, so a film that an
   // admin just added or edited shows up in recommendations within this time.
   indexTtlMs: 60_000,

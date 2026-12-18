@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { RecommendationController } from "../controllers/recommendation.controller";
-import { optionalAuthMiddleware } from "../middlewares/authorized.middleware";
+import { authorizedMiddleware, optionalAuthMiddleware } from "../middlewares/authorized.middleware";
 import { validateObjectId, validateQuery } from "../middlewares/validate.middleware";
-import { SimilarQueryDTO } from "../dtos/recommendation.dto";
+import { ForMeQueryDTO, SimilarQueryDTO } from "../dtos/recommendation.dto";
 
 const recommendationRouter = Router();
 const recommendationController = new RecommendationController();
@@ -15,5 +15,8 @@ recommendationRouter.get(
   validateQuery(SimilarQueryDTO),
   recommendationController.similar,
 );
+
+// needs a logged-in user
+recommendationRouter.get("/for-me", authorizedMiddleware, validateQuery(ForMeQueryDTO), recommendationController.forMe);
 
 export default recommendationRouter;

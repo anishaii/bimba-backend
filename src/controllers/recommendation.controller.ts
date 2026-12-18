@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { RecommendationService } from "../services/recommendation.service";
 import { ApiResponseHelper } from "../utils/api-response.util";
-import { SimilarQueryDTO } from "../dtos/recommendation.dto";
+import { ForMeQueryDTO, SimilarQueryDTO } from "../dtos/recommendation.dto";
 
 const recommendationService = new RecommendationService();
 
@@ -15,5 +15,13 @@ export class RecommendationController {
       req.user?._id.toString(),
     );
     return ApiResponseHelper.success(res, data, "Similar movies fetched successfully");
+  }
+
+  // personalised list for the logged-in user
+  async forMe(req: Request, res: Response) {
+    const { limit } = res.locals.query as ForMeQueryDTO;
+    const user = req.user!;
+    const data = await recommendationService.getForMe(user._id.toString(), user.preferredGenres, limit);
+    return ApiResponseHelper.success(res, data, "Recommendations fetched successfully");
   }
 }
