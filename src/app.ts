@@ -1,5 +1,6 @@
 import express, { Application } from "express";
 import cors from "cors";
+import { UPLOAD } from "./configs/upload";
 import { env } from "./configs/env";
 import { errorMiddleware, notFoundMiddleware } from "./middlewares/error.middleware";
 import userRoutes from "./routes/user.route";
@@ -16,6 +17,16 @@ app.use(express.json());
 app.get("/api/health", (_req, res) => {
   res.json({ success: true, message: "Bimba API is running" });
 });
+
+// uploaded poster images. No folder listing, no hidden files, and the browser may not guess a file type.
+app.use(
+  "/uploads",
+  express.static(UPLOAD.rootDir, {
+    index: false,
+    dotfiles: "deny",
+    setHeaders: (res) => res.setHeader("X-Content-Type-Options", "nosniff"),
+  }),
+);
 
 app.use("/api/auth", userRoutes);
 app.use("/api/movie", movieRoutes);
