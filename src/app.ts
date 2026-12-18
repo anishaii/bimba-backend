@@ -6,6 +6,7 @@ import userRoutes from "./routes/user.route";
 import movieRoutes from "./routes/movie.route";
 import adminMovieRoutes from "./routes/admin/movie.route";
 import interactionRoutes from "./routes/interaction.route";
+import recommendationRoutes from "./routes/recommendation.route";
 
 const app: Application = express();
 
@@ -19,6 +20,7 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/auth", userRoutes);
 app.use("/api/movie", movieRoutes);
 app.use("/api/interaction", interactionRoutes);
+app.use("/api/recommendation", recommendationRoutes);
 
 // admin
 app.use("/api/admin/movie", adminMovieRoutes);
