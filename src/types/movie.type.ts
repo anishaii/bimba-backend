@@ -30,6 +30,16 @@ export const MovieSchema = z.object({
   source: z.enum(["tmdb", "manual"]),
   tmdbId: z.number().int().positive().optional(),
   posterUrl: z.string().trim().optional(),
+  // Wide picture for the landing page hero (TMDB, 1280px). Optional.
+  backdropUrl: z.string().trim().optional(),
+  // YouTube video id of the trailer (only the 11 character id, never a full link). Optional.
+  trailerKey: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{11}$/, "Trailer must be a YouTube video id (11 characters)")
+    .optional(),
+  // Shown in the landing page hero. Chosen by the admin.
+  featured: z.boolean().optional(),
 });
 
 export type MovieType = z.infer<typeof MovieSchema>;

@@ -11,6 +11,7 @@ export interface IMovieRepository {
   createMovie(movie: Partial<IMovie>): Promise<IMovie>;
   update(id: string, movie: Partial<IMovie>): Promise<IMovie | null>;
   delete(id: string): Promise<boolean>;
+  setFeaturedByTmdbIds(tmdbIds: number[]): Promise<IMovie[]>;
 }
 
 export class MovieMongoRepository implements IMovieRepository {
@@ -50,6 +51,7 @@ export class MovieMongoRepository implements IMovieRepository {
     if (query.genre) filter.genres = query.genre; // array contains
     if (query.year) filter.year = query.year;
     if (query.language) filter.language = query.language;
+    if (query.featured) filter.featured = true;
 
     const sort: Record<string, 1 | -1> =
       query.sort === "title"
@@ -76,6 +78,13 @@ export class MovieMongoRepository implements IMovieRepository {
       returnDocument: "after",
       runValidators: true,
     });
+  }
+
+  // Exactly these films become featured, every other film stops being featured.
+  async setFeaturedByTmdbIds(tmdbIds: number[]): Promise<IMovie[]> {
+    await MovieModel.updateMany({ featured: true }, { featured: false });
+    await MovieModel.updateMany({ tmdbId: { $in: tmdbIds } }, { featured: true });
+    return MovieModel.find({ featured: true }).sort({ year: 1, title: 1 });
   }
 
   async delete(id: string): Promise<boolean> {

@@ -27,5 +27,7 @@ export const MovieQueryDTO = z.object({
   year: emptyToUndefined(z.coerce.number().int().optional()),
   language: emptyToUndefined(z.enum(LANGUAGES).optional()),
   sort: z.enum(["newest", "oldest", "title"]).default("newest"),
+  // ?featured=true returns only the films chosen for the landing page hero
+  featured: emptyToUndefined(z.literal("true").optional()),
 });
 export type MovieQueryDTO = z.infer<typeof MovieQueryDTO>;

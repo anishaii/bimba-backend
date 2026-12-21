@@ -24,6 +24,9 @@ const MovieMongoSchema = new Schema<IMovie>(
     source: { type: String, enum: ["tmdb", "manual"], default: "manual" },
     tmdbId: { type: Number },
     posterUrl: { type: String },
+    backdropUrl: { type: String },
+    trailerKey: { type: String },
+    featured: { type: Boolean, default: false },
   },
   {
     timestamps: true,
