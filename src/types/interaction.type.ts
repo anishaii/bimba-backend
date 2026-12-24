@@ -9,6 +9,10 @@ export const InteractionSchema = z.object({
   inWatchlist: z.boolean(),
   // the heart
   liked: z.boolean(),
+  // the film was logged as watched (rating a film also counts, see toUserState)
+  watched: z.boolean(),
+  // the day it was watched; null until the film is logged
+  watchedAt: z.date().nullable(),
   // half-star steps from 0.5 to 5; null means "no rating" (or rating removed)
   rating: z
     .number()
@@ -25,6 +29,16 @@ export interface UserState {
   inWatchlist: boolean;
   liked: boolean;
   rating: number | null;
+  // logged as watched, or rated (a rated film has obviously been watched)
+  watched: boolean;
+  // ISO date of the day it was watched, null when not watched
+  watchedAt: string | null;
 }
 
-export const EMPTY_STATE: UserState = { inWatchlist: false, liked: false, rating: null };
+export const EMPTY_STATE: UserState = {
+  inWatchlist: false,
+  liked: false,
+  rating: null,
+  watched: false,
+  watchedAt: null,
+};
