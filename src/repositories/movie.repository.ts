@@ -4,6 +4,7 @@ import { escapeRegex } from "../utils/regex.util";
 
 export interface IMovieRepository {
   getMovieById(id: string): Promise<IMovie | null>;
+  getMoviesByIds(ids: string[]): Promise<IMovie[]>;
   getMovieByTitleAndYear(title: string, year: number): Promise<IMovie | null>;
   getMovieByTmdbId(tmdbId: number): Promise<IMovie | null>;
   getAll(): Promise<IMovie[]>;
@@ -17,6 +18,11 @@ export interface IMovieRepository {
 export class MovieMongoRepository implements IMovieRepository {
   async getMovieById(id: string): Promise<IMovie | null> {
     return MovieModel.findById(id);
+  }
+
+  // order is not guaranteed, the caller puts them back in the order it needs
+  async getMoviesByIds(ids: string[]): Promise<IMovie[]> {
+    return MovieModel.find({ _id: { $in: ids } });
   }
 
   async getMovieByTitleAndYear(

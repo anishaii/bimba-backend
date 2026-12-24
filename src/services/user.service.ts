@@ -1,11 +1,17 @@
 import bcrypt from "bcrypt";
+import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
 import { env } from "../configs/env";
 import { HttpException } from "../exceptions/http-exception";
 import { IUser } from "../models/user.model";
 import { UserMongoRepository } from "../repositories/user.repository";
+import { MovieMongoRepository } from "../repositories/movie.repository";
+import { InteractionMongoRepository } from "../repositories/interaction.repository";
+import { toUserState } from "./interaction.service";
+import { UserState } from "../types/interaction.type";
 import {
   ChangePasswordDTO,
+  FavouritesDTO,
   LoginUserDTO,
   OnboardingDTO,
   RegisterUserDTO,
@@ -13,6 +19,8 @@ import {
 } from "../dtos/user.dto";
 
 const userRepository = new UserMongoRepository();
+const movieRepository = new MovieMongoRepository();
+const interactionRepository = new InteractionMongoRepository();
 const SALT_ROUNDS = 10;
 
 export class UserService {
@@ -73,6 +81,48 @@ export class UserService {
     const updated = await userRepository.update(id, data);
     if (!updated) throw new HttpException(404, "User not found");
     return updated;
+  }
+
+  // The profile's favourite films as movie cards (with the user's heart / bookmark / rating),
+  // in the order the user chose. A film that was deleted since is skipped.
+  private async loadFavourites(user: IUser): Promise<Array<Record<string, unknown>>> {
+    const ids = user.favouriteMovies.map((id) => id.toString());
+    if (ids.length === 0) return [];
+
+    const movies = await movieRepository.getMoviesByIds(ids);
+    const movieById = new Map(movies.map((m) => [m._id.toString(), m]));
+
+    const interactions = await interactionRepository.getByUserAndMovies(user._id.toString(), ids);
+    const stateByMovie = new Map(
+      interactions.map((i) => [String(i.movieId), toUserState(i)] as [string, UserState]),
+    );
+
+    return ids
+      .map((id) => movieById.get(id))
+      .filter((m): m is NonNullable<typeof m> => !!m)
+      .map((movie) => ({
+        ...movie.toJSON(),
+        userState: stateByMovie.get(movie._id.toString()) ?? toUserState(null),
+      }));
+  }
+
+  async getFavourites(id: string): Promise<Array<Record<string, unknown>>> {
+    const user = await userRepository.getUserById(id);
+    if (!user) throw new HttpException(404, "User not found");
+    return this.loadFavourites(user);
+  }
+
+  async setFavourites(id: string, data: FavouritesDTO): Promise<Array<Record<string, unknown>>> {
+    const movies = await movieRepository.getMoviesByIds(data.movieIds);
+    if (movies.length !== data.movieIds.length) {
+      throw new HttpException(404, "One or more films were not found");
+    }
+
+    const updated = await userRepository.update(id, {
+      favouriteMovies: data.movieIds.map((movieId) => new mongoose.Types.ObjectId(movieId)),
+    });
+    if (!updated) throw new HttpException(404, "User not found");
+    return this.loadFavourites(updated);
   }
 
   async changePassword(id: string, data: ChangePasswordDTO): Promise<void> {

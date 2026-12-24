@@ -1,4 +1,6 @@
 import { UserModel, IUser } from "../models/user.model";
+import { UserListQueryDTO } from "../dtos/user.dto";
+import { escapeRegex } from "../utils/regex.util";
 
 // The only layer that talks to the database for users.
 export interface IUserRepository {
@@ -9,6 +11,9 @@ export interface IUserRepository {
   getUserByIdWithPassword(id: string): Promise<IUser | null>;
   createUser(user: Partial<IUser>): Promise<IUser>;
   update(id: string, user: Partial<IUser>): Promise<IUser | null>;
+  clearImage(id: string): Promise<IUser | null>;
+  search(query: UserListQueryDTO): Promise<{ data: IUser[]; total: number }>;
+  delete(id: string): Promise<boolean>;
 }
 
 export class UserMongoRepository implements IUserRepository {
@@ -42,5 +47,33 @@ export class UserMongoRepository implements IUserRepository {
       returnDocument: "after",
       runValidators: true,
     });
+  }
+
+  // removes the profile picture field completely
+  async clearImage(id: string): Promise<IUser | null> {
+    return UserModel.findByIdAndUpdate(id, { $unset: { imageUrl: 1 } }, { returnDocument: "after" });
+  }
+
+  // admin user list: newest accounts first, optional search on username or email
+  async search(query: UserListQueryDTO): Promise<{ data: IUser[]; total: number }> {
+    const filter: Record<string, unknown> = {};
+    if (query.search) {
+      const pattern = escapeRegex(query.search);
+      filter.$or = [
+        { username: { $regex: pattern, $options: "i" } },
+        { email: { $regex: pattern, $options: "i" } },
+      ];
+    }
+    const total = await UserModel.countDocuments(filter);
+    const data = await UserModel.find(filter)
+      .sort({ createdAt: -1 })
+      .skip((query.page - 1) * query.limit)
+      .limit(query.limit);
+    return { data, total };
+  }
+
+  async delete(id: string): Promise<boolean> {
+    const deleted = await UserModel.findByIdAndDelete(id);
+    return !!deleted;
   }
 }

@@ -4,6 +4,8 @@ import { GENRES } from "../configs/genres";
 
 export interface IUser extends UserType, Document {
   _id: mongoose.Types.ObjectId;
+  // up to 4 films the user chose to show on their profile, in the order they chose them
+  favouriteMovies: mongoose.Types.ObjectId[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -18,6 +20,7 @@ const UserMongoSchema = new Schema<IUser>(
     imageUrl: { type: String },
     preferredGenres: { type: [{ type: String, enum: GENRES }], default: [] },
     onboardingCompleted: { type: Boolean, default: false },
+    favouriteMovies: { type: [{ type: Schema.Types.ObjectId, ref: "Movie" }], default: [] },
   },
   {
     timestamps: true,
