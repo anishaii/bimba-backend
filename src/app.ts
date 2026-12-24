@@ -6,6 +6,7 @@ import { errorMiddleware, notFoundMiddleware } from "./middlewares/error.middlew
 import userRoutes from "./routes/user.route";
 import movieRoutes from "./routes/movie.route";
 import adminMovieRoutes from "./routes/admin/movie.route";
+import adminUserRoutes from "./routes/admin/user.route";
 import interactionRoutes from "./routes/interaction.route";
 import recommendationRoutes from "./routes/recommendation.route";
 
@@ -35,6 +36,7 @@ app.use("/api/recommendation", recommendationRoutes);
 
 // admin
 app.use("/api/admin/movie", adminMovieRoutes);
+app.use("/api/admin/user", adminUserRoutes);
 
 // must stay at the bottom
 app.use(notFoundMiddleware);

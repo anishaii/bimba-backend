@@ -12,7 +12,10 @@ export const CreateMovieDTO = MovieSchema.extend({
 export type CreateMovieDTO = z.infer<typeof CreateMovieDTO>;
 
 // Update: every field optional and NO defaults, so only what is sent gets changed.
-export const UpdateMovieDTO = MovieSchema.partial();
+// An empty trailer ("") is accepted here and means "remove the trailer" (the admin form clears it that way).
+export const UpdateMovieDTO = MovieSchema.partial().extend({
+  trailerKey: z.union([z.literal(""), MovieSchema.shape.trailerKey]).optional(),
+});
 export type UpdateMovieDTO = z.infer<typeof UpdateMovieDTO>;
 
 // Query strings arrive as text, and empty values (?year=) should mean "not set".
