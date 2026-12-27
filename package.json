@@ -12,7 +12,8 @@
     "fetch:tmdb": "tsx src/scripts/fetch-tmdb.ts",
     "shortlist": "tsx src/scripts/make-shortlist.ts",
     "enrich:media": "tsx src/scripts/enrich-media.ts",
-    "feature": "tsx src/scripts/set-featured.ts"
+    "feature": "tsx src/scripts/set-featured.ts",
+    "variety": "tsx src/scripts/variety-check.ts --acclaimed=data/acclaimed.txt"
   },
   "license": "ISC",
   "dependencies": {

@@ -1,0 +1,45 @@
+[
+  {
+    "source": "tmdb",
+    "tmdbId": 1118370,
+    "title": "Halkara",
+    "titleNepali": "हल्कारा",
+    "year": 2023,
+    "genres": ["Drama"],
+    "language": "Nepali",
+    "director": "Bikram Sapkota",
+    "cast": ["Mahesh Tripathi", "Binita Thapa Magar", "Umesh Tamang", "Deepak Chhetri", "Pashupati Rai", "Sarada Giri", "Bidhya Karki", "Prakash Dahal", "Bishnu Bhakta Adhikari", "Roshni Karki"],
+    "runtimeMinutes": 110,
+    "synopsis": "Ram, an unemployed village drunk, accepts a job as a postman and sets out for the remote villages of Nepal. On the road he learns what the work asks of him and has to face the troubles of his own past.",
+    "tags": ["postman", "village life", "journey", "labour migration", "redemption"],
+    "posterUrl": "https://image.tmdb.org/t/p/w500/pHdD1HXJzOk3ymw78dYdUP15ifd.jpg"
+  },
+  {
+    "source": "tmdb",
+    "tmdbId": 554426,
+    "title": "Bulbul",
+    "titleNepali": "बुलबुल",
+    "year": 2019,
+    "genres": ["Drama"],
+    "language": "Nepali",
+    "director": "Binod Paudel",
+    "cast": ["Swastima Khadka", "Mukun Bhusal", "Joes Pandey", "Laxmi Bardewa", "Deepak Chhetri", "Ujwal Adhikari", "Alina Karki", "Aashika Pandey"],
+    "runtimeMinutes": 116,
+    "synopsis": "Ranakala drives a tempo through the streets of Kathmandu while she waits, year after year, for her husband to return, and looks after her paralysed father-in-law. Along the way she falls in love with another man.",
+    "tags": ["kathmandu", "tempo driver", "women", "family", "waiting"],
+    "posterUrl": "https://image.tmdb.org/t/p/w500/xpmk8dZGcSWohI0WOUANTlix1HU.jpg"
+  },
+  {
+    "source": "manual",
+    "title": "Aaina Jhyal Ko Putali",
+    "titleNepali": "ऐना झ्यालको पुतली",
+    "year": 2022,
+    "genres": ["Drama"],
+    "language": "Nepali",
+    "director": "Sujit Bidari",
+    "cast": ["Kanchan Chimariya", "Dinesh Khatri", "Siru Bista", "Ashok Siwakoti", "Bisha Chamling Rai", "Umesh Shrestha", "Mallika Shrestha", "Raj Thapa", "Padam Prasad Poudel"],
+    "runtimeMinutes": 96,
+    "synopsis": "A quiet story from rural Nepal about a brother's wish, a sister's dream and their mother's struggle to hold the family together. Also known as Butterfly on a Windowpane.",
+    "tags": ["siblings", "rural", "coming of age", "mother", "family"]
+  }
+]
