@@ -26,6 +26,9 @@ export const MovieSchema = z.object({
   synopsis: z.string().trim().min(1, "Synopsis is required"),
   // your own themes and moods, e.g. "migration", "village life"
   tags: z.array(z.string().trim().toLowerCase().min(1)).max(12, "At most 12 tags"),
+  // Awards and recognition shown on the film page, one short line each, e.g.
+  // "Un Certain Regard Jury Prize, Cannes 2026". Written by the admin, never invented by the system.
+  accolades: z.array(z.string().trim().min(1).max(120, "Keep each line under 120 characters")).max(5, "At most 5 lines"),
   // where the record came from, for the thesis data-collection section
   source: z.enum(["tmdb", "manual"]),
   tmdbId: z.number().int().positive().optional(),

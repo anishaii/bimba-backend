@@ -21,6 +21,7 @@ const MovieMongoSchema = new Schema<IMovie>(
     runtimeMinutes: { type: Number },
     synopsis: { type: String, required: true },
     tags: { type: [String], default: [] },
+    accolades: { type: [String], default: [] },
     source: { type: String, enum: ["tmdb", "manual"], default: "manual" },
     tmdbId: { type: Number },
     posterUrl: { type: String },

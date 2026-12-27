@@ -7,6 +7,7 @@ import { LANGUAGES } from "../configs/languages";
 export const CreateMovieDTO = MovieSchema.extend({
   cast: MovieSchema.shape.cast.default([]),
   tags: MovieSchema.shape.tags.default([]),
+  accolades: MovieSchema.shape.accolades.default([]),
   source: MovieSchema.shape.source.default("manual"),
 });
 export type CreateMovieDTO = z.infer<typeof CreateMovieDTO>;
