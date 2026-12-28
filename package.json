@@ -13,6 +13,7 @@
     "shortlist": "tsx src/scripts/make-shortlist.ts",
     "enrich:media": "tsx src/scripts/enrich-media.ts",
     "feature": "tsx src/scripts/set-featured.ts",
+    "accolades": "tsx src/scripts/set-accolades.ts",
     "variety": "tsx src/scripts/variety-check.ts --acclaimed=data/acclaimed.txt"
   },
   "license": "ISC",
