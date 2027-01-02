@@ -1,0 +1,71 @@
+[
+  {
+    "source": "tmdb",
+    "tmdbId": 720874,
+    "title": "Rajamati",
+    "titleNepali": "राजामति",
+    "year": 1996,
+    "genres": [
+      "Drama"
+    ],
+    "language": "Newari",
+    "director": "Neer Bikram Shah",
+    "cast": [
+      "Hishila Maharjan",
+      "Madan Krishna Shrestha",
+      "Hari Bansha Acharya",
+      "Shree Krishna Shrestha",
+      "Maniraj Labat",
+      "Subhadra Adhikari",
+      "Rajendra Khadgi",
+      "Archana Shakya",
+      "Vaishali Shrestha",
+      "Bimala Katuwal"
+    ],
+    "runtimeMinutes": 131,
+    "synopsis": "Rajamati, a young Newar woman from Kathmandu, moves from one failed relationship to the next. The film is adapted from a ballad about 200 years old that is still popular in Newar society.",
+    "tags": [
+      "folk ballad",
+      "newar culture",
+      "heartbreak",
+      "kathmandu valley"
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/w500/dZZjrOLmW7YIHDQ4HpeYXlaegts.jpg",
+    "trailerKey": "k90WQeSf2j0",
+    "_overview": "A luckless Newar girl named Rajamati from Kathmandu gets involved in a series of failed relationships. Based on a 200-year-old ballad popular in Newar society."
+  },
+  {
+    "source": "tmdb",
+    "tmdbId": 1135231,
+    "title": "Silu",
+    "titleNepali": "सिलु",
+    "year": 1987,
+    "genres": [
+      "Drama",
+      "Musical",
+      "Romance"
+    ],
+    "language": "Newari",
+    "director": "Pradeep Rimal",
+    "cast": [
+      "Jay Shrestha",
+      "Nabina Shrestha",
+      "Kishor Malakar",
+      "Prem Baniya",
+      "Barsha Subba",
+      "Madan Krishna Shrestha",
+      "Hari Bansha Acharya"
+    ],
+    "runtimeMinutes": 114,
+    "synopsis": "A young man is ready to do anything for the girl he loves. Silu is the first film made in the Newari language.",
+    "tags": [
+      "love story",
+      "newar culture",
+      "first newari film",
+      "classic"
+    ],
+    "posterUrl": "https://image.tmdb.org/t/p/w500/mH11R32fP6gtK61s9Ym3yjFqf8l.jpg",
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/7eK4014rRmeGsYrcQod7xxE92vp.jpg",
+    "_overview": "The first film made in Newari language, tells the story of a young man, who will do anything for the girl he loves."
+  }
+]

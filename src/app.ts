@@ -7,6 +7,7 @@ import userRoutes from "./routes/user.route";
 import movieRoutes from "./routes/movie.route";
 import adminMovieRoutes from "./routes/admin/movie.route";
 import adminUserRoutes from "./routes/admin/user.route";
+import adminStatsRoutes from "./routes/admin/stats.route";
 import interactionRoutes from "./routes/interaction.route";
 import recommendationRoutes from "./routes/recommendation.route";
 
@@ -37,6 +38,7 @@ app.use("/api/recommendation", recommendationRoutes);
 // admin
 app.use("/api/admin/movie", adminMovieRoutes);
 app.use("/api/admin/user", adminUserRoutes);
+app.use("/api/admin/stats", adminStatsRoutes);
 
 // must stay at the bottom
 app.use(notFoundMiddleware);

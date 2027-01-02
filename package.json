@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "seed": "tsx src/scripts/seed.ts",
     "fetch:tmdb": "tsx src/scripts/fetch-tmdb.ts",
+    "fetch:ids": "tsx src/scripts/fetch-tmdb-ids.ts",
     "shortlist": "tsx src/scripts/make-shortlist.ts",
     "enrich:media": "tsx src/scripts/enrich-media.ts",
     "feature": "tsx src/scripts/set-featured.ts",
