@@ -4,7 +4,6 @@ export const GENRES = [
   "Action",
   "Adventure",
   "Animation",
-  "Biographical",
   "Comedy",
   "Crime",
   "Documentary",
@@ -15,10 +14,7 @@ export const GENRES = [
   "Horror",
   "Musical",
   "Mystery",
-  "Political",
   "Romance",
-  "Social",
-  "Sports",
   "Thriller",
 ] as const;
 
